@@ -33,18 +33,19 @@ export default function MenuPage({ menu, orderState, isAdmin, onRefreshMenu }: M
     })];
   }, [menu]);
 
-  const filteredMenu = useMemo(() => {
+  const matchingItemIds = useMemo(() => {
+    if (activeFilters.length === 0) return null;
     let items = menu.filter(item => item.isActive);
     if (activeFilters.includes('vegan')) items = items.filter(i => i.isVegan);
     if (activeFilters.includes('vegetarian')) items = items.filter(i => i.isVegetarian);
     if (activeFilters.includes('fasting')) items = items.filter(i => i.isFasting);
     if (activeFilters.includes('popular')) items = items.filter(i => i.isPopular);
-    return items;
+    return new Set(items.map(i => i.id));
   }, [menu, activeFilters]);
 
   const groupedMenu = useMemo(() => {
     const groups: Record<string, MenuItemData[]> = {};
-    filteredMenu.forEach(item => {
+    menu.filter(i => i.isActive).forEach(item => {
       if (!groups[item.groupName]) groups[item.groupName] = [];
       groups[item.groupName].push(item);
     });
@@ -56,7 +57,7 @@ export default function MenuPage({ menu, orderState, isAdmin, onRefreshMenu }: M
       if (indexB === -1) return -1;
       return indexA - indexB;
     });
-  }, [filteredMenu]);
+  }, [menu]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -133,37 +134,45 @@ export default function MenuPage({ menu, orderState, isAdmin, onRefreshMenu }: M
           ))}
         </div>
 
-        <div className="flex items-center gap-2 px-4 pb-3 overflow-x-auto no-scrollbar">
-          <FilterButton
-            label={t('vegan')}
-            icon={<Leaf className="w-3.5 h-3.5" />}
-            active={activeFilters.includes('vegan')}
-            onClick={() => toggleFilter('vegan')}
-          />
-          <FilterButton
-            label={t('vegetarian')}
-            icon={<Leaf className="w-3.5 h-3.5" />}
-            active={activeFilters.includes('vegetarian')}
-            onClick={() => toggleFilter('vegetarian')}
-          />
-          <FilterButton
-            label={t('fasting')}
-            icon={<Star className="w-3.5 h-3.5" />}
-            active={activeFilters.includes('fasting')}
-            onClick={() => toggleFilter('fasting')}
-          />
-          <div className="ml-auto flex items-center gap-1 flex-shrink-0">
+        <div className="flex items-center gap-0 pb-3">
+          <div className="flex items-center gap-2 px-4 overflow-x-auto no-scrollbar flex-1 min-w-0">
+            <FilterButton
+              label={t('vegan')}
+              icon={<Leaf className="w-3.5 h-3.5" />}
+              active={activeFilters.includes('vegan')}
+              onClick={() => toggleFilter('vegan')}
+            />
+            <FilterButton
+              label={t('vegetarian')}
+              icon={<Leaf className="w-3.5 h-3.5" />}
+              active={activeFilters.includes('vegetarian')}
+              onClick={() => toggleFilter('vegetarian')}
+            />
+            <FilterButton
+              label={t('fasting')}
+              icon={<Star className="w-3.5 h-3.5" />}
+              active={activeFilters.includes('fasting')}
+              onClick={() => toggleFilter('fasting')}
+            />
+            <FilterButton
+              label={t('popular') || 'Popular'}
+              icon={<Star className="w-3.5 h-3.5 fill-current" />}
+              active={activeFilters.includes('popular')}
+              onClick={() => toggleFilter('popular')}
+            />
+          </div>
+          <div className="flex items-center gap-1 flex-shrink-0 pr-3 pl-2 border-l border-gold/10">
             <button
               onClick={() => setViewMode('list')}
               data-testid="button-view-list"
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-burgundy text-white' : 'text-stone/40'}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-burgundy text-white' : 'text-stone/40 hover:text-stone'}`}
             >
               <List className="w-4 h-4" />
             </button>
             <button
               onClick={() => setViewMode('grid')}
               data-testid="button-view-grid"
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-burgundy text-white' : 'text-stone/40'}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-burgundy text-white' : 'text-stone/40 hover:text-stone'}`}
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -189,21 +198,28 @@ export default function MenuPage({ menu, orderState, isAdmin, onRefreshMenu }: M
             </div>
 
             <div className={viewMode === 'grid' ? 'grid grid-cols-2 md:grid-cols-3 gap-4' : 'space-y-3'}>
-              {items.map(item => (
-                <MenuCard
-                  key={item.id}
-                  item={item}
-                  viewMode={viewMode}
-                  language={language!}
-                  isAdmin={isAdmin}
-                  onAdd={() => {
-                    const name = language === 'en' ? item.nameEn : language === 'ru' ? item.nameRu : item.nameKa;
-                    orderState.addToOrder(item.id, name || item.nameKa, item.groupName);
-                  }}
-                  onSelect={() => setSelectedItem(item)}
-                  onEdit={() => setEditingItem(item)}
-                />
-              ))}
+              {items.map(item => {
+                const isMatching = matchingItemIds === null || matchingItemIds.has(item.id);
+                return (
+                  <div
+                    key={item.id}
+                    className={`transition-opacity duration-300 ${isMatching ? 'opacity-100' : 'opacity-20 pointer-events-none'}`}
+                  >
+                    <MenuCard
+                      item={item}
+                      viewMode={viewMode}
+                      language={language!}
+                      isAdmin={isAdmin}
+                      onAdd={() => {
+                        const name = language === 'en' ? item.nameEn : language === 'ru' ? item.nameRu : item.nameKa;
+                        orderState.addToOrder(item.id, name || item.nameKa, item.groupName);
+                      }}
+                      onSelect={() => setSelectedItem(item)}
+                      onEdit={() => setEditingItem(item)}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         ))}
