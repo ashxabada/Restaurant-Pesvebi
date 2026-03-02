@@ -150,21 +150,22 @@ function ReelsSection({ settings }: { settings: SiteSettingsData }) {
   if (!settings.reel_1_url && !settings.reel_2_url) return null;
 
   const restaurantName = settings[`restaurant_name_${language as 'ka' | 'en' | 'ru'}`] || 'Pesvebi';
+  const reelsSubtitle = settings[`reels_subtitle_${language as 'ka' | 'en' | 'ru'}`] || '';
 
   return (
     <section className="py-24 bg-charcoal flex flex-col items-center gap-16 px-4">
       <div className="text-center space-y-4 mb-8">
         <h2 className="text-4xl md:text-5xl font-serif text-white">{restaurantName}</h2>
-        <p className="text-white/60 font-serif italic text-xl">Experience our craft</p>
+        {reelsSubtitle && <p className="text-white/60 font-serif italic text-xl">{reelsSubtitle}</p>}
       </div>
 
-      {settings.reel_1_url && <ReelPlayer src={settings.reel_1_url} />}
-      {settings.reel_2_url && <ReelPlayer src={settings.reel_2_url} />}
+      {settings.reel_1_url && <ReelPlayer src={settings.reel_1_url} forceVideo />}
+      {settings.reel_2_url && <ReelPlayer src={settings.reel_2_url} forceVideo />}
     </section>
   );
 }
 
-function ReelPlayer({ src }: { src: string }) {
+function ReelPlayer({ src, forceVideo }: { src: string; forceVideo?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const isInView = useInView(ref, { margin: "-20% 0px -20% 0px" } as any);
 
@@ -177,7 +178,7 @@ function ReelPlayer({ src }: { src: string }) {
     }
   }, [isInView]);
 
-  const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(src) || src.includes('/uploads/');
+  const isVideo = forceVideo || /\.(mp4|webm|ogg|mov)$/i.test(src) || src.includes('/uploads/');
 
   return (
     <motion.div

@@ -1,4 +1,4 @@
-import { menuItems, siteSettings, type MenuItem, type InsertMenuItem, type SiteSetting } from "@shared/schema";
+import { menuItems, siteSettings, uploadedFiles, type MenuItem, type InsertMenuItem, type SiteSetting, type UploadedFile, type InsertUploadedFile } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -11,6 +11,9 @@ export interface IStorage {
 
   getSettings(): Promise<Record<string, string>>;
   updateSettings(settings: Record<string, string>): Promise<void>;
+
+  saveUploadedFile(file: InsertUploadedFile): Promise<UploadedFile>;
+  getUploadedFile(id: number): Promise<UploadedFile | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -56,6 +59,16 @@ export class DatabaseStorage implements IStorage {
           set: { value },
         });
     }
+  }
+
+  async saveUploadedFile(file: InsertUploadedFile): Promise<UploadedFile> {
+    const [saved] = await db.insert(uploadedFiles).values(file).returning();
+    return saved;
+  }
+
+  async getUploadedFile(id: number): Promise<UploadedFile | undefined> {
+    const [file] = await db.select().from(uploadedFiles).where(eq(uploadedFiles.id, id));
+    return file;
   }
 }
 

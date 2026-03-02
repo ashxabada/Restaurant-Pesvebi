@@ -3,28 +3,15 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import session from "express-session";
 import multer from "multer";
-import path from "path";
-import fs from "fs";
 import { insertMenuItemSchema } from "@shared/schema";
 import { z } from "zod";
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin";
 
-const uploadDir = path.join(process.cwd(), "uploads");
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
 const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm'];
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, uploadDir),
-    filename: (_req, file, cb) => {
-      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-      cb(null, uniqueSuffix + path.extname(file.originalname));
-    }
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 50 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (ALLOWED_MIMES.includes(file.mimetype)) {
@@ -53,8 +40,6 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  app.use("/uploads", express.static(uploadDir));
-
   app.use(
     session({
       secret: process.env.SESSION_SECRET || "pesvebi-session-secret",
@@ -68,6 +53,23 @@ export async function registerRoutes(
       },
     })
   );
+
+  app.get("/api/files/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const file = await storage.getUploadedFile(id);
+      if (!file) {
+        return res.status(404).json({ error: "File not found" });
+      }
+      const buffer = Buffer.from(file.data, 'base64');
+      res.set('Content-Type', file.mimeType);
+      res.set('Cache-Control', 'public, max-age=31536000');
+      res.send(buffer);
+    } catch (error) {
+      console.error("Error serving file:", error);
+      res.status(500).json({ error: "Failed to serve file" });
+    }
+  });
 
   app.post("/api/auth/login", (req, res) => {
     const { password } = req.body;
@@ -162,12 +164,23 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/upload", requireAuth, upload.single("file"), (req, res) => {
+  app.post("/api/upload", requireAuth, upload.single("file"), async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ error: "No file uploaded" });
     }
-    const url = `/uploads/${req.file.filename}`;
-    res.json({ url });
+    try {
+      const base64Data = req.file.buffer.toString('base64');
+      const saved = await storage.saveUploadedFile({
+        filename: req.file.originalname,
+        mimeType: req.file.mimetype,
+        data: base64Data,
+      });
+      const url = `/api/files/${saved.id}`;
+      res.json({ url });
+    } catch (error) {
+      console.error("Error saving upload:", error);
+      res.status(500).json({ error: "Failed to save file" });
+    }
   });
 
   return httpServer;

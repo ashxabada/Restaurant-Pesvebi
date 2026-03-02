@@ -30,13 +30,23 @@ export const siteSettings = pgTable("site_settings", {
   value: text("value").default(""),
 });
 
+export const uploadedFiles = pgTable("uploaded_files", {
+  id: serial("id").primaryKey(),
+  filename: text("filename").notNull(),
+  mimeType: text("mime_type").notNull(),
+  data: text("data").notNull(),
+});
+
 export const insertMenuItemSchema = createInsertSchema(menuItems).omit({ id: true });
 export const insertSiteSettingSchema = createInsertSchema(siteSettings);
+export const insertUploadedFileSchema = createInsertSchema(uploadedFiles).omit({ id: true });
 
 export type InsertMenuItem = z.infer<typeof insertMenuItemSchema>;
 export type MenuItem = typeof menuItems.$inferSelect;
 export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;
 export type SiteSetting = typeof siteSettings.$inferSelect;
+export type UploadedFile = typeof uploadedFiles.$inferSelect;
+export type InsertUploadedFile = z.infer<typeof insertUploadedFileSchema>;
 
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

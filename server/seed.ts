@@ -31,6 +31,9 @@ export async function seedDatabase() {
     ['seo_keywords', 'georgian food, borjomi, restaurant, khinkali, khachapuri'],
     ['reel_1_url', ''],
     ['reel_2_url', ''],
+    ['reels_subtitle_ka', 'გაიცანით ჩვენი ხელობა'],
+    ['reels_subtitle_en', 'Experience our craft'],
+    ['reels_subtitle_ru', 'Откройте наше мастерство'],
   ];
 
   for (const [key, value] of defaultSettings) {
