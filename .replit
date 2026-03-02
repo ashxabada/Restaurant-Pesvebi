@@ -42,4 +42,4 @@ waitForPort = 5000
 [userenv]
 
 [userenv.shared]
-ADMIN_PASSWORD = "admin"
+ADMIN_PASSWORD = "11001029002"
