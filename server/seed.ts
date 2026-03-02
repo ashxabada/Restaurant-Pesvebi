@@ -29,7 +29,7 @@ export async function seedDatabase() {
     ['seo_title', 'Pesvebi Restaurant - Borjomi'],
     ['seo_description', 'Authentic Georgian cuisine in Borjomi'],
     ['seo_keywords', 'georgian food, borjomi, restaurant, khinkali, khachapuri'],
-    ['reel_1_url', '/uploads/1772445277189-99059492.mp4'],
+    ['reel_1_url', ''],
     ['reel_2_url', ''],
   ];
 

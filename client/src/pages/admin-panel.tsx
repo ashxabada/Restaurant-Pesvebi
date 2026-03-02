@@ -101,6 +101,19 @@ export default function AdminPanel({ onBack }: { onBack?: () => void }) {
     }
   };
 
+  const handleSaveSettingsWithData = async (data: Record<string, string>) => {
+    setSaving(true);
+    try {
+      await apiRequest('POST', '/api/settings', data);
+      setLocalSettings(data);
+      await fetchSettings();
+    } catch (err) {
+      console.error('Save settings failed:', err);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, itemId?: number) => {
     if (!e.target.files?.[0]) return;
     const formData = new FormData();
@@ -229,6 +242,7 @@ export default function AdminPanel({ onBack }: { onBack?: () => void }) {
             onChange={setLocalSettings}
             onSave={handleSaveSettings}
             onImageUpload={handleImageUpload}
+            onSaveWithData={handleSaveSettingsWithData}
             saving={saving}
           />
         )}
@@ -442,12 +456,14 @@ function LandingManager({
   onChange,
   onSave,
   onImageUpload,
+  onSaveWithData,
   saving,
 }: {
   settings: Record<string, string>;
   onChange: (s: Record<string, string>) => void;
   onSave: () => void;
   onImageUpload: (e: React.ChangeEvent<HTMLInputElement>) => Promise<string | null>;
+  onSaveWithData: (data: Record<string, string>) => void;
   saving: boolean;
 }) {
   const [uploading, setUploading] = useState(false);
@@ -456,7 +472,9 @@ function LandingManager({
     setUploading(true);
     const url = await onImageUpload(e);
     if (url) {
-      onChange({ ...settings, [key]: url });
+      const updated = { ...settings, [key]: url };
+      onChange(updated);
+      onSaveWithData(updated);
     }
     setUploading(false);
   };
@@ -471,8 +489,8 @@ function LandingManager({
         {settings.hero_image_url && (
           <img src={settings.hero_image_url} alt="Hero preview" className="w-full max-w-md rounded-xl object-cover h-48" />
         )}
-        <label className={`inline-flex px-4 py-2 bg-cream rounded-xl border border-gold/10 cursor-pointer text-sm text-stone/60 items-center gap-2 ${uploading ? 'opacity-50' : ''}`}>
-          <Upload className="w-4 h-4" /> Upload Hero Image
+        <label className={`inline-flex px-4 py-2 bg-cream rounded-xl border border-gold/10 cursor-pointer text-sm text-stone/60 items-center gap-2 ${uploading ? 'opacity-50' : ''}`} data-testid="button-upload-hero">
+          <Upload className="w-4 h-4" /> {uploading ? 'Uploading...' : 'Upload Hero Image'}
           <input type="file" accept="image/*" className="hidden" onChange={e => handleUpload(e, 'hero_image_url')} disabled={uploading} />
         </label>
       </div>
@@ -506,8 +524,26 @@ function LandingManager({
 
       <div className="bg-white p-6 rounded-2xl border border-gold/10 space-y-4">
         <h3 className="font-bold text-sm uppercase tracking-widest text-stone/40">Reels / Videos</h3>
-        <AdminInput label="Reel 1 URL" value={settings.reel_1_url || ''} onChange={v => onChange({ ...settings, reel_1_url: v })} />
-        <AdminInput label="Reel 2 URL" value={settings.reel_2_url || ''} onChange={v => onChange({ ...settings, reel_2_url: v })} />
+        <div className="space-y-4">
+          <AdminInput label="Reel 1 URL" value={settings.reel_1_url || ''} onChange={v => onChange({ ...settings, reel_1_url: v })} />
+          {settings.reel_1_url && (
+            <video src={settings.reel_1_url} className="w-full max-w-xs rounded-xl h-48 object-cover" controls muted />
+          )}
+          <label className={`inline-flex px-4 py-2 bg-cream rounded-xl border border-gold/10 cursor-pointer text-sm text-stone/60 items-center gap-2 ${uploading ? 'opacity-50' : ''}`} data-testid="button-upload-reel1">
+            <Upload className="w-4 h-4" /> {uploading ? 'Uploading...' : 'Upload Video 1'}
+            <input type="file" accept="video/*" className="hidden" onChange={e => handleUpload(e, 'reel_1_url')} disabled={uploading} />
+          </label>
+        </div>
+        <div className="space-y-4">
+          <AdminInput label="Reel 2 URL" value={settings.reel_2_url || ''} onChange={v => onChange({ ...settings, reel_2_url: v })} />
+          {settings.reel_2_url && (
+            <video src={settings.reel_2_url} className="w-full max-w-xs rounded-xl h-48 object-cover" controls muted />
+          )}
+          <label className={`inline-flex px-4 py-2 bg-cream rounded-xl border border-gold/10 cursor-pointer text-sm text-stone/60 items-center gap-2 ${uploading ? 'opacity-50' : ''}`} data-testid="button-upload-reel2">
+            <Upload className="w-4 h-4" /> {uploading ? 'Uploading...' : 'Upload Video 2'}
+            <input type="file" accept="video/*" className="hidden" onChange={e => handleUpload(e, 'reel_2_url')} disabled={uploading} />
+          </label>
+        </div>
       </div>
 
       <button
