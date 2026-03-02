@@ -81,6 +81,17 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        cream: "#F8F5F0",
+        burgundy: {
+          DEFAULT: "#6B2737",
+          light: "#8B3A4E",
+        },
+        gold: {
+          DEFAULT: "#C9A84C",
+          light: "#D4B96A",
+        },
+        charcoal: "#1A1A1A",
+        stone: "#5C5C5C",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
