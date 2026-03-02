@@ -21,17 +21,21 @@ function AppContent() {
   const [menu, setMenu] = useState<MenuItemData[]>([]);
   const [settings, setSettings] = useState<SiteSettingsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const fetchData = async () => {
     try {
-      const [menuRes, settingsRes] = await Promise.all([
+      const [menuRes, settingsRes, authRes] = await Promise.all([
         fetch('/api/menu'),
-        fetch('/api/settings')
+        fetch('/api/settings'),
+        fetch('/api/auth/check'),
       ]);
       const menuData = await menuRes.json();
       const settingsData = await settingsRes.json();
+      const authData = await authRes.json();
       setMenu(menuData);
       setSettings(settingsData);
+      setIsAdmin(authData.authenticated);
     } catch (error) {
       console.error('Error fetching data:', error);
     } finally {
@@ -42,6 +46,12 @@ function AppContent() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  const refreshMenu = async () => {
+    const res = await fetch('/api/menu');
+    const data = await res.json();
+    setMenu(data);
+  };
 
   if (!language) {
     return (
@@ -102,10 +112,13 @@ function AppContent() {
     <div className="min-h-screen pb-24 bg-cream">
       <div className="fixed top-4 left-4 right-4 z-50 flex justify-between pointer-events-none">
         <button
-          onClick={() => setActiveTab('admin')}
+          onClick={() => {
+            setActiveTab('admin');
+            if (activeTab === 'admin') fetchData();
+          }}
           data-testid="button-admin"
           className={`w-10 h-10 glass rounded-full flex items-center justify-center shadow-md transition-transform pointer-events-auto ${
-            activeTab === 'admin' ? 'bg-burgundy text-white' : 'text-burgundy'
+            activeTab === 'admin' ? 'bg-burgundy text-white' : isAdmin ? 'bg-gold/20 text-burgundy' : 'text-burgundy'
           }`}
         >
           <User className="w-5 h-5" />
@@ -132,7 +145,7 @@ function AppContent() {
         )}
         {activeTab === 'menu' && (
           <motion.div key="menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <MenuPage menu={menu} orderState={orderState} />
+            <MenuPage menu={menu} orderState={orderState} isAdmin={isAdmin} onRefreshMenu={refreshMenu} />
           </motion.div>
         )}
         {activeTab === 'order' && (
@@ -143,7 +156,12 @@ function AppContent() {
         {activeTab === 'admin' && (
           <motion.div key="admin" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <Suspense fallback={<div className="flex items-center justify-center h-screen bg-cream"><p className="text-stone">Loading Admin...</p></div>}>
-              <AdminPanel onBack={() => setActiveTab('home')} />
+              <AdminPanel
+                onBack={() => { setActiveTab('home'); fetchData(); }}
+                onViewMenu={() => { setActiveTab('menu'); fetchData(); }}
+                onViewLanding={() => { setActiveTab('home'); fetchData(); }}
+                onAuthChange={(auth) => setIsAdmin(auth)}
+              />
             </Suspense>
           </motion.div>
         )}

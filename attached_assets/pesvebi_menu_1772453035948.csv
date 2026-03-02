@@ -1,0 +1,94 @@
+﻿Category_GEO,Category_ENG,Category_RUS,Dish_GEO,Dish_ENG,Dish_RUS,Description,Price_GEL,Fasting,LowCalorie,Vegetarian,Vegan,Allergens
+სალათები,Salads,Салаты,კიტრი-პომიდორი ქართულად,Georgian Salad with Walnut,Грузинский Салат с Орехами,,15,NO,NO,YES,NO,Nuts
+სალათები,Salads,Салаты,კიტრი-პომიდვრის სალათი,Tomato-Cucumber Salad,Салат из Огурцов и Помидоров,,12,NO,YES,YES,YES,
+სალათები,Salads,Салаты,მწვანე სალათი,Greek Salad,Зелённый Салат,,10,NO,YES,YES,CHECK,Dairy
+სალათები,Salads,Салаты,"სალათი ""ცეზარი""","Salad ""Caesar""","Салат ""Цезарь""",,18,NO,NO,NO,NO,"Gluten, Dairy, Eggs, Fish"
+სალათები,Salads,Салаты,ქათმის სალათი,Chicken Salad,Куриный Салат,,12,NO,NO,NO,NO,Eggs
+სალათები,Salads,Салаты,"საფირმო სალათი ""ფესვები""","Salad ""Pesvebi""","Салат ""Песвеби""","ახლადშემწვარი ხორცი სალათის ფოთოლში, მოთუშული ბოსტნეული, ლიმნით, ბროწეულით და თხელი პურით / Just fried fresh meat for choice, stewed vegetables with lemon, pomegranate & griddle-bread",20,NO,NO,NO,NO,"Gluten, Nuts"
+სალათები,Salads,Салаты,ბერძნული სალათი,Greek Salad,Греческий Салат,,12,NO,YES,YES,CHECK,Dairy
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,მწვანილის დაფა,Plate of Fresh Herbs,Ассорти из Зелени,,10,NO,YES,YES,YES,
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,მჟავის დაფა,Plate of Marinade Vegetables,Овощной Маринад,,12,NO,YES,YES,YES,
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,მხალის დაფა,"Plate of ""Mkhali""","Ассорти ""Мхали""",,22,NO,NO,YES,CHECK,"Nuts, CHECK"
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,ბადრიჯანი ნიგვზით,Eggplant with Walnuts,Баклажаны с Орехами,,10,NO,NO,YES,YES,Nuts
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,ქართული ყველის დაფა,Plate of Georgian Cheese,Ассорти Грузинского Сыра,,25,NO,NO,YES,NO,Dairy
+ცივი აპეტაიზერი,Cold Appetizers,Холодные Закуски,ყველი იმერული,Cheese Imeruli,Сыр Имеретинский,,10,NO,NO,YES,NO,Dairy
+ცომეული,Bakedgoods,Выпечка,მჭადი,Corn Bread,Кукурузный Хлеб,,2,NO,YES,YES,YES,Gluten
+ცომეული,Bakedgoods,Выпечка,ელარჯი,Elarji,Эларджи,,20,NO,NO,YES,NO,Dairy
+ცომეული,Bakedgoods,Выпечка,ხაჭაპური იმერული,Khachapuri Imeruli,Хачапури Имеретинский,,14,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,ხაჭაპური ნახევარ–ფენოვანი,Khachapuri Sliced,Хачапури Слоённый,,15,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,ხაჭაპური მეგრული,"Khachapuri ""Megruli""",Хачапури Мегрелский,,23,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,"ხაჭაპური ""სამეფო""","Khachapuri ""Samepo""","Хачапури ""Самепо""",,25,NO,NO,YES,NO,"Gluten, Dairy, Eggs"
+ცომეული,Bakedgoods,Выпечка,ხაჭაპური აჭარული,"Khachapuri ""Acharuli""",Хачапури Аджарский,,18,NO,NO,YES,NO,"Gluten, Dairy, Eggs"
+ცომეული,Bakedgoods,Выпечка,ხაჭაპური შამფურზე,Khachapuri on the Stick,Хачапури на Вертеле,,22,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,ლობიანი,Lobiani (Bean Pie),Лобиани,,13,NO,NO,YES,YES,Gluten
+ცომეული,Bakedgoods,Выпечка,ლობიანი რაჭული,"Bean Pie ""Rachuli""","Лобиани ""Рачули""",,20,NO,NO,YES,YES,Gluten
+ცომეული,Bakedgoods,Выпечка,ლობიანი აჭარული,Bean Pie Adjarian,"Лобиани ""Аджарский""",,14,NO,NO,YES,YES,Gluten
+ცომეული,Bakedgoods,Выпечка,ჭვიშტარი,Corn Bread Baked with Cheese,Запечённый Кукурузный Хлеб с Сыром,,3,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,პიცა მარგარიტა,Pizza Margarita,Пицца Маргарита,,18,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,პიცა ლორით,Pizza with Ham,Пицца с Беконом,,12,NO,NO,NO,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,პიცა კომბინირებული,Pizza Mixed,Пицца Комбинированная,,25,NO,NO,NO,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,პიცა ვეგეტარიანული,Pizza Vegetarian,Пицца Вегетарианская,,18,NO,NO,YES,NO,"Gluten, Dairy"
+ცომეული,Bakedgoods,Выпечка,პიცა პეპერონი,Pizza Pepperoni,Пицца Пеперони,,25,NO,NO,NO,NO,"Gluten, Dairy"
+წვნიანები,Soups,Супы,თათარიახნი,Beef Broth with Garlic,Говяжий Булён с Чесноком,,13,NO,NO,NO,NO,
+წვნიანები,Soups,Супы,სუპ–ხარჩო საქონლის ხორცით,"Beef ""Soup-Kharcho""",Говяжий Суп-Харчо,,13,NO,NO,NO,NO,Nuts
+წვნიანები,Soups,Супы,ჩიხირთმა,Chikhirtma (Chicken Soup),Чихиртма (Куриный Суп),,13,NO,NO,NO,NO,Eggs
+წვნიანები,Soups,Супы,ბოსტნეულის წვნიანი,Vegetable Soup,Овощной Суп,,13,NO,YES,YES,YES,CHECK
+წვნიანები,Soups,Супы,სოკოს კრემ–სუპი,Mushroom Soup,Грибной Крем-суп,,20,NO,NO,YES,CHECK,"Dairy, CHECK"
+წვნიანები,Soups,Супы,თუთმაჯი,"""Thutmaji""","""Тутмаджи""",,10,NO,NO,NO,NO,"Gluten, Eggs"
+წვნიანები,Soups,Супы,ისპანახის კრემ–სუპი,Spinach Soup,Шпинатовый Крем-суп,,20,NO,YES,YES,CHECK,"Dairy, CHECK"
+წვნიანები,Soups,Супы,მაწვნის შეჭამანდი,Yogurt Soup with Mint,Суп из Мацони с Мятой,,10,NO,NO,YES,NO,Dairy
+ლუდის კერძები,Beer Dishes,Пивные Блюда,ხინკალი ქალაქური,"Khinkali ""Qalaquri""","Хинкали ""Калакури""",,2,NO,NO,NO,NO,Gluten
+ლუდის კერძები,Beer Dishes,Пивные Блюда,პელმენი არაჟნით,Dumplings with Sour Cream,Пелмени со Сметаной,,12,NO,NO,NO,NO,"Gluten, Dairy"
+ლუდის კერძები,Beer Dishes,Пивные Блюда,თათარბერაკი მაწვნით და ნივრით,Tatarberak with Matsoni and Garlic,Татарберак с Мацони и с чесноком,,10,NO,NO,NO,NO,"Gluten, Dairy"
+ლუდის კერძები,Beer Dishes,Пивные Блюда,ხაჭოს ვარენიკი,Cottage Cheese Dumplings,Вареники из творога,,10,NO,NO,YES,NO,"Gluten, Dairy, Eggs"
+ლუდის კერძები,Beer Dishes,Пивные Блюда,შემწვარი სულგუნი,"Fried Cheese ""Sulguni""","Жареный ""Сулгуни""",,13,NO,NO,YES,NO,Dairy
+ლუდის კერძები,Beer Dishes,Пивные Блюда,შემწვარი მწყერი გარნირით,Fried Quail on the Grill with Garnishes,Жареная Перепелка с Гарниром,,25,NO,NO,NO,NO,
+სოუსები,Sauces,Соусы,ბაჟი,Badje (Walnut Sauce),Бажи,,10,NO,NO,YES,CHECK,Nuts
+სოუსები,Sauces,Соусы,ტყემალი,Tkemali (Plum Sauce),Ткемали,,4,NO,YES,YES,YES,
+სოუსები,Sauces,Соусы,"არაჟანი, კეტჩუპი, მაიონეზი","Sour Cream, Ketchup, Mayonnaise","Сметана, Кетчуп, Майонез",,4,NO,NO,CHECK,NO,"Dairy, Eggs, CHECK"
+სოუსები,Sauces,Соусы,ნარშარაფი,Pomegranate Sauce,Гранатовый Соус,,4,NO,YES,YES,YES,
+გარნირები,Gurnishes,Гарниры,კარტოფილი ოჯახურად,"Potato ""Odjakhuri""","Картофель ""Оджахури""",,10,NO,NO,YES,YES,
+გარნირები,Gurnishes,Гарниры,კარტოფილი ფრი,French Fries,Картофель Фри,,8,NO,NO,YES,YES,
+გარნირები,Gurnishes,Гарниры,კარტოფილი მექსიკური,Mexican Potato,Картофель по Мексиканский,,10,NO,NO,YES,YES,
+გარნირები,Gurnishes,Гарниры,სპაგეტი პომიდვრის საწებლით,Spaghetti with Tomato Sauce,Спагетти с Томатным соусом,,10,NO,NO,YES,YES,Gluten
+გარნირები,Gurnishes,Гарниры,ბრინჯი ბოსტნეულით,Rice with Vegetable,Рис с Овощами,,10,NO,YES,YES,YES,CHECK
+მთავარი კერძები,Main Dishes,Главные Блюда,"ქათმის ""შქმერული""","Chicken ""Shkmeruli""","Куриный ""Шкмерули""",,35,NO,NO,NO,NO,"Dairy, Garlic"
+მთავარი კერძები,Main Dishes,Главные Блюда,ჯიგარი კეცზე,"""Djigari""",Джигари,,35,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,"ხბოს ხორცის ""ჩაშუშული""","Veal ""Chashushuli""","Телячий ""Чашушули""",,25,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,"ბატკნის ხორცის ""ჩაქაფული""","Lamb ""Chakhapuli""","""Чакапули"" из Баранины",,25,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,გამომცხვარი კალმახი ბოსტნეულით,Baked Trout with Vegetable,Запечённая Форель с Овощами,,25,NO,NO,NO,NO,Fish
+მთავარი კერძები,Main Dishes,Главные Блюда,კალმახი გრილზე,Grilled Trout,Форель на Гриле,,20,NO,NO,NO,NO,Fish
+მთავარი კერძები,Main Dishes,Главные Блюда,ბიფსტოგანოვი შემწვარი კარტოფილით,Beef Stroganov with French Fries,Бифстроганов с Картошкой Фри,,25,NO,NO,NO,NO,Dairy
+მთავარი კერძები,Main Dishes,Главные Блюда,"საქონლის ""ოსტრი""","Beef ""Ostry""","Говяжий ""Острый""",,18,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,"ქათმის ""საცივი""","Chicken ""Satsivi""","Куриный ""Сациви""",,10,NO,NO,NO,NO,Nuts
+მთავარი კერძები,Main Dishes,Главные Блюда,"შემწვარი ქათამი ""ტაბაკა""","Fried Chicken ""Tabaka""","Жареная Курица ""Табака""",,25,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,ჩანახი ბატკნის ხორცით,"Lamb ""Chanakhi""","""Чанахи""",,25,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,აჯაფსანდალი,"""Adjapsandali"" (Vegetable Ragu)",Аджапсандали,,15,NO,YES,YES,YES,
+მთავარი კერძები,Main Dishes,Главные Блюда,ჩაშუშული ხის სოკო მწვანილით და პიტნით,Sauteed Mushroom with Herbs and Mint,Тушёные Грибы с зеленью и Мятой,,12,NO,YES,YES,YES,
+მთავარი კერძები,Main Dishes,Главные Блюда,"""შამპიონი"" სულგუნით","""Champignon"" with Cheese","""Шампиньон"" с Сыром",,12,NO,NO,YES,NO,Dairy
+მთავარი კერძები,Main Dishes,Главные Блюда,"""ხბოს ოჯახური""","Veal ""Odjakhuri""","""Оджахури"" из Телятины",,30,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,"""ღორის ოჯახური""","Pork ""Odjakhuri""","""Оджахури"" из Свинины",,30,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,"კურდღლის ""ჩახოხბილი""","Rabbit ""Chakhokbili""","Кроличий ""Чахохбили""",,25,NO,NO,NO,NO,
+მთავარი კერძები,Main Dishes,Главные Блюда,წითელი ლობიო ქოთანში,Red Beans in Clay Pot,Фасоль в Глиновом Горшке,,10,NO,YES,YES,YES,
+მწვადეული,Barbeque,Шашлык,ღორის ნეკნები,Pork Ribs,Свинные Ребрышки,,18,NO,NO,NO,NO,
+მწვადეული,Barbeque,Шашлык,ღორის მწვადი,"Pork ""Mtsvadi""",Шашлык - Свинина,,15,NO,NO,NO,NO,
+მწვადეული,Barbeque,Шашлык,ხბოს მწვადი,"Veal ""Mtsvadi""",Шашлык - Телятина,,35,NO,NO,NO,NO,
+მწვადეული,Barbeque,Шашлык,ცხვრის მწვადი,"Lamb ""Mtsvadi""",Шашлык - Баранина,,35,NO,NO,NO,NO,
+მწვადეული,Barbeque,Шашлык,ქათმის მწვადი,"Chicken ""Mtsvadi""",Шашлык - Курицы,,13,NO,NO,NO,NO,
+მწვადეული,Barbeque,Шашлык,ბოსტნეულის მწვადი,"Vegetable ""Mtsvadi""",Шашлык - Овощной,,12,NO,YES,YES,YES,
+მწვადეული,Barbeque,Шашлык,ქაბაბი,"Meat ""Qebab""",Мясной Кебаб,,15,NO,NO,NO,NO,
+გამაგრილებელი სასმელები,Beverages,Напитки,"წყაროს წყალი ""ბაკურიანი"" ""სნო""","Sparkling Water ""Bakuriani"" ""Sno""",,,3,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,"მინერალური წყალი ""ბორჯომი"" ""კობი""","Mineral Water with Gas ""Borjomi"" ""Kobi""",,,4,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,"ლიმონათი კოკა-კოლა, ფანტა, სპრაიტი","Lemonade, Coca-Cola, Fanta, Sprite",,,4,NO,NO,YES,YES,CHECK
+გამაგრილებელი სასმელები,Beverages,Напитки,"ვაშლის, ფორთოხლის წვენი (1ჭ)","Apple, Orange Juice (1gl)",,,5,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,ფორთოხლის ფრეში (1ჭ),Orange Fresh (1gl),,,12,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,ჩაი ჩაიდნით,Tea with Teapot,,,10,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,ჩაი ფინჯანში,Cup of Tea,,,4,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,"ყავა ""თურქული, ამერიკანო, ესპრესო""","Turkish Coffee ""Americano, Espresso""",,,5,NO,YES,YES,YES,
+გამაგრილებელი სასმელები,Beverages,Напитки,კაპუჩინო,Cappuccino,,,8,NO,NO,YES,NO,Dairy
+გამაგრილებელი სასმელები,Beverages,Напитки,ლატე,Latte,,,10,NO,NO,YES,NO,Dairy
+გამაგრილებელი სასმელები,Beverages,Напитки,ჩამოსასხმელი ლუდი,Draught Beer,,,7,NO,NO,YES,YES,Gluten
+დესერტი,Dessert,Десерт,სეზონური ხილის თეფში,Fruit Plate,Ассортимент Фруктов,,15,NO,YES,YES,YES,CHECK
+დესერტი,Dessert,Десерт,ხილის სალათა ნაღებით,Fruit Salad with Cream,Фруктовый салат со Сливками,,13,NO,NO,YES,NO,Dairy
+დესერტი,Dessert,Десерт,სეზონის ხილის კომპოტი (1ჭ),Seasonal Fruit Compote (1gl),,,6,NO,YES,YES,YES,
+დესერტი,Dessert,Десерт,გამომცხვარი ვაშლი კონიაკით,Baked Apple dressed with Cognac,Запечённое Яблоко с Коньяком,,12,NO,NO,YES,YES,

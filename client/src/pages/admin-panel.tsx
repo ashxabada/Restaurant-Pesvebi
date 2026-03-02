@@ -4,11 +4,16 @@ import { useLanguage } from '@/hooks/use-language';
 import { MenuItemData, SiteSettingsData } from '@/lib/types';
 import {
   Utensils, Settings, LogOut, Plus, Trash2, Save, X,
-  Check, Home, Image as ImageIcon, Upload, ArrowLeft
+  Check, Home, Image as ImageIcon, Upload, ArrowLeft, Eye
 } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
 
-export default function AdminPanel({ onBack }: { onBack?: () => void }) {
+export default function AdminPanel({ onBack, onViewMenu, onViewLanding, onAuthChange }: {
+  onBack?: () => void;
+  onViewMenu?: () => void;
+  onViewLanding?: () => void;
+  onAuthChange?: (auth: boolean) => void;
+}) {
   const { t } = useLanguage();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
@@ -53,6 +58,7 @@ export default function AdminPanel({ onBack }: { onBack?: () => void }) {
       if (res.ok) {
         setIsAuthenticated(true);
         setError('');
+        onAuthChange?.(true);
         fetchMenu();
         fetchSettings();
       } else {
@@ -66,6 +72,7 @@ export default function AdminPanel({ onBack }: { onBack?: () => void }) {
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
     setIsAuthenticated(false);
+    onAuthChange?.(false);
   };
 
   const handleSaveItem = async (item: Partial<MenuItemData>) => {
@@ -190,6 +197,29 @@ export default function AdminPanel({ onBack }: { onBack?: () => void }) {
           </div>
 
           <div className="flex items-center gap-1 md:gap-2">
+            {onViewLanding && (
+              <button
+                onClick={onViewLanding}
+                data-testid="button-admin-view-landing"
+                title="View Landing Page"
+                className="px-2 md:px-3 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all text-stone/60 hover:text-burgundy hover:bg-burgundy/5 flex items-center gap-1"
+              >
+                <Eye className="w-4 h-4" />
+                <span className="hidden md:inline">Landing</span>
+              </button>
+            )}
+            {onViewMenu && (
+              <button
+                onClick={onViewMenu}
+                data-testid="button-admin-view-menu"
+                title="View Guest Menu"
+                className="px-2 md:px-3 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all text-stone/60 hover:text-burgundy hover:bg-burgundy/5 flex items-center gap-1"
+              >
+                <Eye className="w-4 h-4" />
+                <span className="hidden md:inline">Menu</span>
+              </button>
+            )}
+            <div className="w-px h-5 bg-gold/20 mx-1 hidden md:block" />
             <button
               onClick={() => setActiveTab('menu')}
               data-testid="button-admin-tab-menu"

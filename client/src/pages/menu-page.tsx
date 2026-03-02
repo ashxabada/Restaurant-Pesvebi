@@ -3,19 +3,23 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MenuItemData } from '@/lib/types';
 import { useLanguage } from '@/hooks/use-language';
 import { CATEGORY_ORDER } from '@/lib/constants';
-import { LayoutGrid, List, Leaf, Star, Plus, Check, X, Info } from 'lucide-react';
+import { LayoutGrid, List, Leaf, Star, Plus, Check, X, Info, Pencil, Save } from 'lucide-react';
+import { apiRequest } from '@/lib/queryClient';
 
 interface MenuPageProps {
   menu: MenuItemData[];
   orderState: any;
+  isAdmin?: boolean;
+  onRefreshMenu?: () => void;
 }
 
-export default function MenuPage({ menu, orderState }: MenuPageProps) {
+export default function MenuPage({ menu, orderState, isAdmin, onRefreshMenu }: MenuPageProps) {
   const { language, t } = useLanguage();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [selectedItem, setSelectedItem] = useState<MenuItemData | null>(null);
+  const [editingItem, setEditingItem] = useState<MenuItemData | null>(null);
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(menu.map(item => item.groupName)));
@@ -108,7 +112,10 @@ export default function MenuPage({ menu, orderState }: MenuPageProps) {
   return (
     <div className="min-h-screen bg-cream" data-testid="menu-page">
       <div className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gold/10">
-        <div className="flex items-center gap-2 px-4 py-3 overflow-x-auto no-scrollbar">
+        {/* Top spacer to clear the fixed admin/language buttons */}
+        <div className="h-14" />
+
+        <div className="flex items-center gap-2 px-4 py-2 overflow-x-auto no-scrollbar">
           {categories.map(cat => (
             <button
               key={cat}
@@ -164,6 +171,13 @@ export default function MenuPage({ menu, orderState }: MenuPageProps) {
         </div>
       </div>
 
+      {isAdmin && (
+        <div className="px-4 py-2 bg-burgundy/5 border-b border-burgundy/10 flex items-center gap-2">
+          <Pencil className="w-3.5 h-3.5 text-burgundy" />
+          <span className="text-xs text-burgundy font-bold uppercase tracking-widest">Admin mode — click edit icon to modify items</span>
+        </div>
+      )}
+
       <div className="px-4 pt-6 pb-32 max-w-5xl mx-auto">
         {groupedMenu.map(([category, items]) => (
           <div key={category} id={`category-${category}`} className="mb-12">
@@ -181,11 +195,13 @@ export default function MenuPage({ menu, orderState }: MenuPageProps) {
                   item={item}
                   viewMode={viewMode}
                   language={language!}
+                  isAdmin={isAdmin}
                   onAdd={() => {
                     const name = language === 'en' ? item.nameEn : language === 'ru' ? item.nameRu : item.nameKa;
                     orderState.addToOrder(item.id, name || item.nameKa, item.groupName);
                   }}
                   onSelect={() => setSelectedItem(item)}
+                  onEdit={() => setEditingItem(item)}
                 />
               ))}
             </div>
@@ -202,6 +218,19 @@ export default function MenuPage({ menu, orderState }: MenuPageProps) {
             onAdd={() => {
               const name = language === 'en' ? selectedItem.nameEn : language === 'ru' ? selectedItem.nameRu : selectedItem.nameKa;
               orderState.addToOrder(selectedItem.id, name || selectedItem.nameKa, selectedItem.groupName);
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {editingItem && (
+          <AdminEditModal
+            item={editingItem}
+            onClose={() => setEditingItem(null)}
+            onSaved={() => {
+              setEditingItem(null);
+              onRefreshMenu?.();
             }}
           />
         )}
@@ -229,14 +258,18 @@ function MenuCard({
   item,
   viewMode,
   language,
+  isAdmin,
   onAdd,
   onSelect,
+  onEdit,
 }: {
   item: MenuItemData;
   viewMode: 'grid' | 'list';
   language: string;
+  isAdmin?: boolean;
   onAdd: () => void;
   onSelect: () => void;
+  onEdit: () => void;
 }) {
   const [justAdded, setJustAdded] = useState(false);
 
@@ -250,6 +283,11 @@ function MenuCard({
     setTimeout(() => setJustAdded(false), 800);
   };
 
+  const handleEdit = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onEdit();
+  };
+
   if (viewMode === 'grid') {
     return (
       <motion.div
@@ -258,7 +296,7 @@ function MenuCard({
         animate={{ opacity: 1, y: 0 }}
         onClick={onSelect}
         data-testid={`card-menu-item-${item.id}`}
-        className="group bg-white rounded-2xl overflow-visible cursor-pointer border border-gold/5 shadow-sm"
+        className="group bg-white rounded-2xl overflow-visible cursor-pointer border border-gold/5 shadow-sm relative"
       >
         {item.imageUrl && (
           <div className="aspect-square overflow-hidden rounded-t-2xl">
@@ -282,6 +320,15 @@ function MenuCard({
             </div>
           </div>
         </div>
+        {isAdmin && (
+          <button
+            onClick={handleEdit}
+            data-testid={`button-edit-item-${item.id}`}
+            className="absolute top-2 left-2 w-8 h-8 bg-burgundy text-white rounded-full flex items-center justify-center shadow-md z-10"
+          >
+            <Pencil className="w-3.5 h-3.5" />
+          </button>
+        )}
         <motion.button
           whileTap={{ scale: 0.9 }}
           onClick={handleAdd}
@@ -301,7 +348,7 @@ function MenuCard({
       animate={{ opacity: 1, y: 0 }}
       onClick={onSelect}
       data-testid={`card-menu-item-${item.id}`}
-      className="group bg-white rounded-2xl p-4 flex gap-4 cursor-pointer border border-gold/5 shadow-sm"
+      className="group bg-white rounded-2xl p-4 flex gap-4 cursor-pointer border border-gold/5 shadow-sm relative"
     >
       {item.imageUrl && (
         <div className="w-20 h-20 md:w-28 md:h-28 rounded-xl overflow-hidden flex-shrink-0">
@@ -348,8 +395,149 @@ function MenuCard({
         >
           {justAdded ? <Check className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
         </motion.button>
+        {isAdmin && (
+          <button
+            onClick={handleEdit}
+            data-testid={`button-edit-item-${item.id}`}
+            className="w-8 h-8 rounded-full bg-stone/10 hover:bg-burgundy hover:text-white text-stone/50 flex items-center justify-center transition-colors"
+          >
+            <Pencil className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
     </motion.div>
+  );
+}
+
+function AdminEditModal({
+  item,
+  onClose,
+  onSaved,
+}: {
+  item: MenuItemData;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [form, setForm] = useState({
+    nameKa: item.nameKa || '',
+    nameEn: item.nameEn || '',
+    nameRu: item.nameRu || '',
+    descriptionKa: item.descriptionKa || '',
+    descriptionEn: item.descriptionEn || '',
+    descriptionRu: item.descriptionRu || '',
+    price: item.price || 0,
+    isVegan: item.isVegan || false,
+    isVegetarian: item.isVegetarian || false,
+    isFasting: item.isFasting || false,
+    isPopular: item.isPopular || false,
+    isActive: item.isActive !== false,
+    allergens: item.allergens || '[]',
+    imageUrl: item.imageUrl || '',
+  });
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await apiRequest('PUT', `/api/menu/${item.id}`, { ...item, ...form });
+      onSaved();
+    } catch (err) {
+      console.error('Save failed:', err);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[200] flex items-end md:items-center justify-center">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <motion.div
+        initial={{ y: 100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 100, opacity: 0 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        className="relative bg-white rounded-t-[2rem] md:rounded-[2rem] w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        data-testid="modal-admin-edit"
+      >
+        <div className="sticky top-0 bg-white border-b border-gold/10 px-6 py-4 flex items-center justify-between rounded-t-[2rem]">
+          <div className="flex items-center gap-2">
+            <Pencil className="w-4 h-4 text-burgundy" />
+            <h2 className="font-serif text-lg text-burgundy">Edit Item</h2>
+          </div>
+          <button onClick={onClose} data-testid="button-close-edit" className="w-8 h-8 rounded-full bg-stone/10 flex items-center justify-center">
+            <X className="w-4 h-4 text-stone/60" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Name</label>
+            <div className="grid grid-cols-1 gap-2">
+              <input value={form.nameKa} onChange={e => setForm(f => ({ ...f, nameKa: e.target.value }))} placeholder="KA" className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+              <input value={form.nameEn} onChange={e => setForm(f => ({ ...f, nameEn: e.target.value }))} placeholder="EN" className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+              <input value={form.nameRu} onChange={e => setForm(f => ({ ...f, nameRu: e.target.value }))} placeholder="RU" className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Description</label>
+            <div className="grid grid-cols-1 gap-2">
+              <textarea value={form.descriptionKa} onChange={e => setForm(f => ({ ...f, descriptionKa: e.target.value }))} placeholder="KA" rows={2} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20 resize-none" />
+              <textarea value={form.descriptionEn} onChange={e => setForm(f => ({ ...f, descriptionEn: e.target.value }))} placeholder="EN" rows={2} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20 resize-none" />
+              <textarea value={form.descriptionRu} onChange={e => setForm(f => ({ ...f, descriptionRu: e.target.value }))} placeholder="RU" rows={2} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20 resize-none" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Price (₾)</label>
+              <input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: parseFloat(e.target.value) || 0 }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+            </div>
+            <div className="space-y-1">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Image URL</label>
+              <input value={form.imageUrl} onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(['isVegan', 'isVegetarian', 'isFasting', 'isPopular', 'isActive'] as const).map(key => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setForm(f => ({ ...f, [key]: !f[key] }))}
+                className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all border ${
+                  form[key] ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-cream border-gold/10 text-stone/40'
+                }`}
+              >
+                {key.replace('is', '')}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Allergens (JSON array)</label>
+            <input value={form.allergens} onChange={e => setForm(f => ({ ...f, allergens: e.target.value }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20 font-mono" />
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={handleSave}
+            disabled={saving}
+            data-testid="button-save-edit"
+            className="w-full py-4 bg-burgundy text-white rounded-2xl text-base font-medium shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            <Save className="w-5 h-5" />
+            {saving ? 'Saving...' : 'Save Changes'}
+          </motion.button>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
