@@ -24,23 +24,24 @@ export default function AdminPanel({ onBack, onViewMenu, onViewLanding, onAuthCh
   const [saving, setSaving] = useState(false);
 
   const fetchMenu = async () => {
-    const res = await fetch('/api/menu');
+    const res = await fetch('/api/menu', { credentials: 'include' });
     const data = await res.json();
     setMenuItems(data);
   };
 
   const fetchSettings = async () => {
-    const res = await fetch('/api/settings');
+    const res = await fetch('/api/settings', { credentials: 'include' });
     const data = await res.json();
     setLocalSettings(data);
   };
 
   useEffect(() => {
-    fetch('/api/auth/check')
+    fetch('/api/auth/check', { credentials: 'include' })
       .then(res => res.json())
       .then(data => {
         setIsAuthenticated(data.authenticated);
         if (data.authenticated) {
+          onAuthChange?.(true);
           fetchMenu();
           fetchSettings();
         }
@@ -53,7 +54,8 @@ export default function AdminPanel({ onBack, onViewMenu, onViewLanding, onAuthCh
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password }),
+        credentials: 'include',
       });
       if (res.ok) {
         setIsAuthenticated(true);
@@ -70,7 +72,7 @@ export default function AdminPanel({ onBack, onViewMenu, onViewLanding, onAuthCh
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
     setIsAuthenticated(false);
     onAuthChange?.(false);
   };
@@ -128,7 +130,8 @@ export default function AdminPanel({ onBack, onViewMenu, onViewLanding, onAuthCh
 
     const res = await fetch('/api/upload', {
       method: 'POST',
-      body: formData
+      body: formData,
+      credentials: 'include',
     });
 
     if (res.ok) {

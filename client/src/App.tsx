@@ -26,9 +26,9 @@ function AppContent() {
   const fetchData = async () => {
     try {
       const [menuRes, settingsRes, authRes] = await Promise.all([
-        fetch('/api/menu'),
-        fetch('/api/settings'),
-        fetch('/api/auth/check'),
+        fetch('/api/menu', { credentials: 'include' }),
+        fetch('/api/settings', { credentials: 'include' }),
+        fetch('/api/auth/check', { credentials: 'include' }),
       ]);
       const menuData = await menuRes.json();
       const settingsData = await settingsRes.json();
@@ -48,7 +48,7 @@ function AppContent() {
   }, []);
 
   const refreshMenu = async () => {
-    const res = await fetch('/api/menu');
+    const res = await fetch('/api/menu', { credentials: 'include' });
     const data = await res.json();
     setMenu(data);
   };
