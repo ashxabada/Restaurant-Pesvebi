@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MenuItemData } from '@/lib/types';
 import { useLanguage } from '@/hooks/use-language';
 import { CATEGORY_ORDER } from '@/lib/constants';
-import { LayoutGrid, List, Leaf, Star, Plus, Check, X, Info, Pencil, Save } from 'lucide-react';
+import { LayoutGrid, List, Leaf, Star, Plus, Check, X, Info, Pencil, Save, Upload } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
 
 interface MenuPageProps {
@@ -435,6 +435,30 @@ function AdminEditModal({
     imageUrl: item.imageUrl || '',
   });
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        credentials: 'include',
+        body: fd,
+      });
+      if (!res.ok) throw new Error('Upload failed');
+      const data = await res.json();
+      setForm(f => ({ ...f, imageUrl: data.url }));
+    } catch (err) {
+      console.error('Upload error:', err);
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -494,14 +518,41 @@ function AdminEditModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Price (₾)</label>
-              <input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: parseFloat(e.target.value) || 0 }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Image URL</label>
-              <input value={form.imageUrl} onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+          <div className="space-y-1">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Price (₾)</label>
+            <input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: parseFloat(e.target.value) || 0 }))} className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/20" />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-stone/40">Photo</label>
+            <div className="flex items-center gap-3">
+              {form.imageUrl ? (
+                <img src={form.imageUrl} alt="preview" className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-gold/10" />
+              ) : (
+                <div className="w-16 h-16 rounded-xl bg-cream border border-gold/10 flex items-center justify-center flex-shrink-0">
+                  <Upload className="w-5 h-5 text-stone/30" />
+                </div>
+              )}
+              <div className="flex-1 space-y-2">
+                <label
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border cursor-pointer text-sm font-medium transition-all ${
+                    uploading
+                      ? 'bg-cream border-gold/10 text-stone/40 cursor-not-allowed'
+                      : 'bg-burgundy/5 border-burgundy/20 text-burgundy hover:bg-burgundy/10'
+                  }`}
+                  data-testid="button-upload-photo"
+                >
+                  <Upload className="w-4 h-4" />
+                  {uploading ? 'Uploading...' : 'Upload Photo'}
+                  <input type="file" accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
+                </label>
+                <input
+                  value={form.imageUrl}
+                  onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))}
+                  placeholder="or paste URL"
+                  className="w-full px-3 py-2 bg-cream rounded-xl border border-gold/10 text-xs text-stone/60 focus:outline-none focus:ring-2 focus:ring-burgundy/20"
+                />
+              </div>
             </div>
           </div>
 
